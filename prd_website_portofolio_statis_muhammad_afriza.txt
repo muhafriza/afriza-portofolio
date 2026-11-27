@@ -1,0 +1,206 @@
+================================================================================
+PRODUCT REQUIREMENTS DOCUMENT (PRD)
+Website Portofolio Statis - Muhammad Afriza
+================================================================================
+
+1. RINGKASAN PROYEK
+--------------------------------------------------------------------------------
+- Nama Produk      : Portofolio Web - Muhammad Afriza
+- Arsitektur       : Website Statis Murni (Static Site Generation / Static Export
+                     menggunakan Next.js / React.js + Tailwind CSS, tanpa backend,
+                     database, maupun CMS)
+- Target Pengguna  : HR Recruitment, Talent Acquisition, dan Hiring Manager
+- Tujuan Utama     : Menyajikan profil profesional, riwayat pendidikan, pengalaman
+                     kerja & organisasi, portofolio proyek aplikasi, sertifikasi,
+                     dan keahlian teknis secara bersih, responsif, kredibel, dan
+                     mudah dipindai oleh tim HR.
+
+
+2. ARSITEKTUR DATA & ASET VISUAL (FRONTEND READY)
+--------------------------------------------------------------------------------
+- Single Source of Truth (Dataset Terpusat):
+  Seluruh konten website disimpan dalam satu file dataset lokal terstruktur
+  (misalnya `src/data/portfolioData.ts`). Penambahan atau pembaruan data baru
+  cukup dilakukan di file ini tanpa mengubah kode komponen UI.
+
+- Kesiapan Slot Gambar & Fallback UI:
+  Setiap entri data menyediakan properti gambar opsional (seperti `avatar`,
+  `logo`, `gallery`, `thumbnail`, `screenshots`, dan `image` sertifikat) yang
+  diarahkan ke folder `/public/images/`.
+  * Komponen frontend wajib memiliki fallback otomatis yang rapi (inisial,
+    ikon, atau bingkai placeholder) jika path gambar belum diisi atau kosong
+    sehingga tidak muncul broken image.
+  * Setiap slot gambar menggunakan rasio aspek tetap (aspect ratio) agar
+    tata letak tidak bergeser saat aset gambar ditambahkan di kemudian hari.
+  * Modal preview/lightbox disiapkan secara kondisional dan aktif ketika
+    properti gambar tersedia.
+
+
+3. STRUKTUR & KONTEN WEBSITE
+--------------------------------------------------------------------------------
+A. Navigasi & Beranda (Home / Overview)
+   - Navbar:
+     Navigasi cepat ke bagian Tentang, Pengalaman, Proyek, Keahlian & Sertifikasi,
+     dan Kontak (opsional: tombol Unduh CV PDF jika file tersedia di /public).
+   - Hero Section:
+     * Foto Profil  : Slot gambar avatar (opsional dengan fallback inisial)
+     * Nama         : Muhammad Afriza
+     * Peran/Fokus  : Fresh Graduate D3 Manajemen Informatika - Web & Mobile
+                      Application Developer
+     * Domisili     : Buaran, Jakarta Timur
+     * Ringkasan    : Lulusan D3 Manajemen Informatika dengan minat pada
+                      pengembangan aplikasi web dan mobile. Berpengalaman
+                      mengembangkan proyek menggunakan Laravel, CodeIgniter,
+                      ASP.NET, React.js, React Native (Expo), Angular, C#, dan
+                      Java, serta mengelola basis data MySQL dan SQL Server.
+                      Memahami alur pengembangan perangkat lunak mulai dari
+                      analisis kebutuhan, perancangan sistem dan basis data,
+                      implementasi fitur, hingga pengujian aplikasi.
+     * CTA Utama    : Lihat Proyek, Hubungi Saya, dan tautan GitHub
+                      (https://github.com/muhafriza).
+
+B. Pendidikan (Education)
+   - Institusi     : Politeknik Astra - Bekasi, Indonesia (slot logo opsional)
+   - Program Studi : Diploma 3 Manajemen Informatika
+   - Periode       : 2023 - 2026
+   - IPK           : 3,58 / 4,00
+
+C. Pengalaman Kerja & Organisasi (Experience)
+   Setiap item memiliki slot opsional untuk logo institusi dan galeri dokumentasi.
+
+   [Pengalaman Kerja & Magang]
+   1. IT Development (Magang)
+      Institusi : PT Aisin Indonesia Automotive, Karawang
+      Periode   : Februari 2026 - Juli 2026
+      Deskripsi :
+      - Mengembangkan Web App Learning Management System (LMS) untuk mendukung
+        proses pelatihan dan pengembangan karyawan.
+      - Melakukan maintenance, perbaikan, dan pengembangan fitur pada Web App
+        HR System, khususnya pada modul People Development.
+      - Membuat dokumentasi teknis terkait pengembangan aplikasi.
+      - Melakukan testing untuk memastikan fitur berjalan sesuai kebutuhan.
+      - Berkoordinasi dengan user dalam proses pengembangan dan evaluasi aplikasi.
+
+   2. IT Infrastruktur (PKL)
+      Institusi : Pusat Pelatihan dan Pengembangan Pendidikan (P4), Jakarta Timur
+      Periode   : Maret 2022 - Mei 2022
+      Deskripsi :
+      - Melakukan maintenance pada LAB, seperti mengganti/memperbarui perangkat
+        jaringan dan update software.
+      - Memperluas akses internet dengan Access Point di berbagai titik yang
+        sulit dijangkau.
+
+   [Pengalaman Organisasi & Pengajaran]
+   1. Pengajar - Pelatihan UI/UX
+      Lokasi    : Bekasi
+      Periode   : Juni 2025
+      Deskripsi :
+      - Memberikan materi pelatihan seputar dasar dan praktik User Interface (UI)
+        serta User Experience (UX).
+      - Memberikan pendampingan dalam sesi praktik desain menggunakan Figma.
+      - Membantu peserta membuat portofolio desain profesional.
+      - Melakukan evaluasi hasil desain peserta dan memberikan umpan balik.
+
+   2. Staff Departemen Pendidikan - Pengurus HIMMA Manajemen Informatika
+      Lokasi    : Bekasi
+      Periode   : Maret 2025
+      Deskripsi :
+      - Menyusun dan melaksanakan program kerja Departemen Pendidikan.
+      - Membuat rancangan program aplikasi UI/UX sebagai referensi pengembangan
+        aplikasi bagi mahasiswa.
+      - Memberikan pengajaran dan pendampingan rutin mahasiswa Manajemen
+        Informatika melalui kegiatan 911 Study Buddy.
+      - Membantu mahasiswa memecahkan berbagai masalah pemrograman dan
+        pengembangan aplikasi.
+
+D. Portofolio Proyek (Projects)
+   Setiap item proyek memiliki slot opsional `thumbnail` dan `screenshots`
+   dengan rasio aspek tetap (misal 16:9) beserta fallback tampilan bersih:
+
+   1. Learning Management System (LMS) | Web App
+      Institusi  : PT Aisin Indonesia Automotive
+      Periode    : Maret 2026 - Juli 2026
+      Teknologi  : PHP, Laravel, Apache, MySQL, VS Code, GitHub
+      Deskripsi  : Aplikasi web LMS untuk mendigitalisasi pelatihan karyawan
+                   sekaligus memantau dan mengevaluasi kompetensi karyawan,
+                   mencakup manajemen course, training plan dan peserta pelatihan,
+                   evaluasi, pemantauan progres, skill matrix, serta gap analysis
+                   kompetensi.
+
+   2. Innovation Tracker | Web App
+      Institusi  : Politeknik Astra
+      Periode    : Maret 2025 - Agustus 2025
+      Teknologi  : ASP.NET Core, React JS, Bootstrap, Node.js, SQL Server
+      Deskripsi  : Aplikasi web untuk mendukung pengelolaan lomba inovasi karyawan
+                   di Politeknik Astra, mulai dari registrasi digital, upload
+                   proposal, dashboard monitoring koordinator, penilaian digital
+                   oleh juri, hingga publikasi hasil (dilengkapi master data,
+                   notifikasi otomatis, landing page publik, dan laporan rekap).
+
+   3. Sistem Monitoring Proses Maintenance Mesin | Web App
+      Institusi  : Politeknik Astra
+      Periode    : Januari 2025 - Februari 2025
+      Teknologi  : Laravel, MySQL, Apache, React.js, ASP.NET Core, SQL Server,
+                   Node.js, Bootstrap
+      Deskripsi  : Aplikasi web untuk mempermudah pengelolaan data mesin dan
+                   sparepart untuk kebutuhan maintenance mesin di Politeknik Astra
+                   dengan fitur pencatatan laporan kerusakan mesin, pencatatan
+                   perbaikan mesin, hingga penjadwalan perbaikan mesin otomatis.
+
+   4. Digitalisasi Production Planning | Web App
+      Institusi  : PT Suryaraya Rubberindo Industries (SRI)
+      Periode    : September 2024 - September 2025
+      Teknologi  : Java Spring Boot, Angular
+      Deskripsi  : Aplikasi web untuk mengelola proses marketing order dan
+                   monthly planning di PT Suryaraya Rubberindo Industries (SRI),
+                   meliputi pengaturan master data, entri serta revisi order FED &
+                   FDR, pencarian dan filter, penguncian formulir, ekspor data ke
+                   Excel, hingga otomatisasi penyusunan rencana produksi bulanan
+                   berdasarkan marketing order.
+
+E. Keahlian & Sertifikasi (Skills & Certifications)
+   [Hard Skills]
+   - Programming & Development : C, C#, Java, PHP, ASP.NET, CodeIgniter, Laravel,
+                                 React.js, React Native (Expo), Spring Boot,
+                                 Android, Angular, Dart
+   - Database (SQL)            : MySQL, SQL Server, Oracle
+   - UI/UX Design              : Figma
+   - Networking                : Basic Networking (MikroTik MTCNA)
+   - Office Productivity       : Microsoft Office (Word, Excel, PowerPoint)
+
+   [Soft Skills]
+   - Disiplin, Manajemen Waktu, Komunikasi, Kerja Sama Tim, Kepemimpinan,
+     Pemecahan Masalah, Etika Kerja, Adaptasi
+
+   [Sertifikasi] (masing-masing memiliki slot gambar sertifikat opsional)
+   1. Basic Pemrograman Dart Training 2026 - LMS ID Networkers (Agustus 2026)
+   2. Basic Cisco Training 2025 - LMS ID Networkers (Juni 2025)
+   3. MikroTik Certified Network Associate (MTCNA) - MikroTik Academy,
+      Politeknik Astra (Februari 2025)
+   4. Python Fundamental for Data Science Course 2024 - DQLAB (April 2024)
+
+F. Kontak (Contact)
+   - Email              : muhafriza49@gmail.com (tautan mailto: + tombol copy)
+   - Telepon / WhatsApp : +6285385961637 (tautan WhatsApp + tombol copy)
+   - GitHub             : https://github.com/muhafriza
+   - Lokasi             : Buaran, Jakarta Timur
+
+
+4. SPESIFIKASI TEKNIS & KRITERIA SELESAI
+--------------------------------------------------------------------------------
+- Framework & Styling : Next.js (App Router dengan output: 'export' serta
+                        images: { unoptimized: true }) atau React.js + Tailwind
+                        CSS + ikon Lucide React.
+- Sumber Data         : Satu file dataset lokal (`src/data/portfolioData.ts`)
+                        dengan tipe data TypeScript yang rapi dan mudah diedit.
+- Fitur Interaktif    : Filter proyek berdasarkan teknologi, detail proyek &
+                        preview gambar (modal/lightbox saat gambar tersedia),
+                        salin email/telepon ke clipboard, dan navigasi smooth
+                        scroll yang responsif di desktop & mobile.
+- Target Deploy       : Static hosting (Vercel, Netlify, Cloudflare Pages, atau
+                        GitHub Pages).
+- Kriteria Selesai    : Seluruh data CV tampil akurat dan rapi, komponen gambar
+                        berjalan aman dengan fallback saat gambar belum diisi,
+                        responsif di layar mobile maupun desktop, bebas error
+                        konsol, dan lulus proses static build tanpa error.
+================================================================================

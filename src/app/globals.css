@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-zinc-50: #f4f7f6;
+  --color-zinc-100: #e9efed;
+  --color-zinc-200: #d2ddda;
+  --color-zinc-300: #b6c5c1;
+  --color-zinc-400: #8a9b96;
+  --color-zinc-500: #63756f;
+  --color-zinc-600: #4d5f59;
+  --color-zinc-700: #354640;
+  --color-zinc-800: #23332f;
+  --color-zinc-850: #1a2b27;
+  --color-zinc-900: #152522;
+  --color-zinc-950: #0d1917;
+  --color-blue-50: #e5f6f8;
+  --color-blue-100: #d2eff2;
+  --color-blue-200: #ade3ea;
+  --color-blue-300: #78d1df;
+  --color-blue-400: #36aec4;
+  --color-blue-500: #0788a4;
+  --color-blue-600: #006f89;
+  --color-blue-700: #00596f;
+  --color-blue-800: #064553;
+  --color-blue-900: #0b3540;
+  --color-blue-950: #06232a;
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: 0.875rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  color-scheme: light;
+}
+
+body {
+  background-color: #f4f7f6;
+  color: #152522;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-blue-600: #36aec4;
+}
+
+.dark body {
+  background-color: #0d1917;
+  color: #f4f7f6;
+}
+
+button,
+a {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
