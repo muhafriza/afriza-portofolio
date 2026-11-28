@@ -48,7 +48,7 @@ export const portfolioData: PortfolioData = {
         "Berkoordinasi dengan user dalam proses pengembangan dan evaluasi aplikasi",
       ],
       logo: "/images/experience/TESGAMBAR.png",
-      gallery: ["/images/experience/TESGAMBAR.png"],
+      gallery: ["/images/experience/TESGAMBAR.png", "/images/experience/aisinlast.jpeg"],
     },
     {
       id: "exp-p4-it-infra",
@@ -122,7 +122,7 @@ export const portfolioData: PortfolioData = {
       type: "Web App",
       institution: "Politeknik Astra",
       period: "Maret 2025 - Agustus 2025",
-      technologies: ["ASP.NET Core", "React JS", "Bootstrap", "Node.js", "SQL Server"],
+      technologies: ["ASP.NET Core", "React.js", "Bootstrap", "Node.js", "SQL Server"],
       description:
         "Aplikasi web pengelolaan lomba inovasi karyawan di Politeknik Astra mulai dari registrasi digital, upload proposal, dashboard monitoring koordinator, penilaian digital juri, hingga publikasi hasil, dilengkapi master data, notifikasi otomatis, landing page publik, dan laporan rekap.",
       thumbnail: undefined,

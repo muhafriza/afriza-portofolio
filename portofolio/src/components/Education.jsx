@@ -14,8 +14,12 @@ export default function Education({ education }) {
         {education.map((item) => (
           <article
             key={item.id}
-            className="group rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 transition-all hover:border-zinc-300 hover:shadow-xs dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-700"
+            className="group relative overflow-hidden rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-950/5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-blue-900"
           >
+            <span
+              aria-hidden="true"
+              className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-blue-400 to-emerald-400 opacity-70 transition-opacity group-hover:opacity-100"
+            />
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div className="flex items-start gap-4">
                 <SafeImage
@@ -24,6 +28,8 @@ export default function Education({ education }) {
                   fallbackText="ASTRA"
                   fallbackIcon={<GraduationCap className="h-5 w-5" aria-hidden="true" />}
                   aspectRatio="aspect-square"
+                  parallaxSpeed={0.045}
+                  parallaxMax={16}
                   className="h-12 w-12 rounded-xl border border-zinc-200 dark:border-zinc-700 shadow-2xs"
                 />
 

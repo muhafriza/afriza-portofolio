@@ -79,14 +79,27 @@ export default function Experience({ workExperiences, organizationAndTeaching })
     <section
       id="pengalaman"
       aria-labelledby="experience-heading"
-      className="scroll-mt-24 overflow-x-clip border-b border-zinc-200/80 bg-white py-14 transition-colors sm:py-20 dark:border-zinc-800/80 dark:bg-zinc-950"
+      data-parallax-section
+      className="relative scroll-mt-24 overflow-x-clip border-b border-zinc-200/80 bg-white py-14 transition-colors sm:py-20 dark:border-zinc-800/80 dark:bg-zinc-950"
     >
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <span
+        aria-hidden="true"
+        data-parallax="-0.12"
+        data-parallax-max="36"
+        className="pointer-events-none absolute right-2 top-12 select-none text-[6rem] font-black leading-none tracking-tighter text-blue-700/15 will-change-transform sm:right-8 sm:top-8 sm:text-[9rem] dark:text-blue-300/15"
+      >
+        02
+      </span>
+      <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
+          <p className="mb-3 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-blue-700 dark:text-blue-300">
+            <span aria-hidden="true" className="h-px w-8 bg-current" />
+            02 / Perjalanan
+          </p>
           <h2
             id="experience-heading"
-            className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-50"
+            className="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-50"
           >
             Pengalaman
           </h2>
@@ -192,7 +205,7 @@ export default function Experience({ workExperiences, organizationAndTeaching })
         className="mt-6 flex gap-5 overflow-x-auto pb-4 pt-1 snap-x snap-mandatory scroll-smooth focus:outline-hidden"
         style={{ scrollbarWidth: "thin" }}
       >
-        {items.map((item) => {
+        {items.map((item, index) => {
           const organizationName = item.company || item.organization;
           const fallbackLetters = organizationName
             ? organizationName
@@ -206,9 +219,21 @@ export default function Experience({ workExperiences, organizationAndTeaching })
           return (
             <article
               key={item.id}
-              className="w-[310px] sm:w-[440px] md:w-[480px] shrink-0 snap-start flex flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-6 sm:p-7 shadow-2xs transition-all duration-300 hover:-translate-y-1 hover:border-zinc-300 hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-700"
+              className="relative w-[310px] shrink-0 snap-start flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-950/5 sm:w-[440px] sm:p-7 md:w-[480px] dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-blue-900"
             >
-              <div>
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 via-cyan-400 to-emerald-400 opacity-70"
+              />
+              <span
+                aria-hidden="true"
+                data-parallax={index % 2 === 0 ? "0.1" : "-0.1"}
+                data-parallax-max="24"
+                className="pointer-events-none absolute right-5 top-12 select-none text-7xl font-black leading-none tracking-tighter text-blue-700/10 will-change-transform dark:text-blue-300/10"
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div className="relative z-10">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="flex items-start gap-3.5">
                     <SafeImage
@@ -217,6 +242,8 @@ export default function Experience({ workExperiences, organizationAndTeaching })
                       fallbackText={fallbackLetters}
                       fallbackIcon={<Briefcase className="h-5 w-5" aria-hidden="true" />}
                       aspectRatio="aspect-square"
+                      parallaxSpeed={0.08}
+                      parallaxMax={22}
                       className="h-12 w-12 rounded-xl border border-zinc-200 dark:border-zinc-700 shadow-2xs shrink-0"
                     />
 
@@ -290,6 +317,8 @@ export default function Experience({ workExperiences, organizationAndTeaching })
                           src={imgSrc}
                           alt={`Dokumentasi ${organizationName}`}
                           aspectRatio="aspect-video"
+                          parallaxSpeed={0.1}
+                          parallaxMax={24}
                           className="h-full w-full object-cover"
                         />
                         <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-2xs font-semibold">

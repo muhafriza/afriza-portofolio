@@ -16,6 +16,8 @@ import Image from "next/image";
  * @param {string} [props.className] - Additional classes for the outer container.
  * @param {string} [props.imageClassName] - Additional classes for the img element.
  * @param {boolean} [props.priority] - High-priority above-the-fold loading.
+ * @param {number} [props.parallaxSpeed] - Optional scroll parallax speed.
+ * @param {number} [props.parallaxMax] - Maximum vertical parallax offset.
  * @param {number} [props.width] - Optional intrinsic width.
  * @param {number} [props.height] - Optional intrinsic height.
  */
@@ -28,6 +30,8 @@ export default function SafeImage({
   className = "",
   imageClassName = "",
   priority = false,
+  parallaxSpeed,
+  parallaxMax,
   width = 400,
   height = 400,
 }) {
@@ -38,7 +42,9 @@ export default function SafeImage({
   if (shouldShowFallback) {
     return (
       <div
-        className={`flex items-center justify-center bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700/80 select-none overflow-hidden ${aspectRatio} ${className}`}
+        data-parallax={parallaxSpeed}
+        data-parallax-max={parallaxMax}
+        className={`flex items-center justify-center bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700/80 select-none overflow-hidden ${aspectRatio} ${className} ${parallaxSpeed !== undefined ? "will-change-transform" : ""}`}
         aria-label={alt}
         role="img"
       >
@@ -58,7 +64,9 @@ export default function SafeImage({
 
   return (
     <div
-      className={`relative overflow-hidden bg-zinc-100 dark:bg-zinc-800 ${aspectRatio} ${className}`}
+      data-parallax={parallaxSpeed}
+      data-parallax-max={parallaxMax}
+      className={`relative overflow-hidden bg-zinc-100 dark:bg-zinc-800 ${aspectRatio} ${className} ${parallaxSpeed !== undefined ? "will-change-transform" : ""}`}
     >
       <Image
         src={src}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useCallback } from "react";
 import { Code2, Database, Palette, Network, UserCheck, ChevronLeft, ChevronRight } from "lucide-react";
 
 /**
@@ -39,7 +39,7 @@ export default function Skills({ skills }) {
     },
   ];
 
-  const checkScroll = () => {
+  const checkScroll = useCallback(() => {
     const el = scrollContainerRef.current;
     if (el) {
       const { scrollLeft, scrollWidth, clientWidth } = el;
@@ -50,7 +50,7 @@ export default function Skills({ skills }) {
       const index = Math.round(scrollLeft / cardWidth);
       setActiveScrollIndex(Math.min(Math.max(index, 0), categories.length - 1));
     }
-  };
+  }, [categories.length]);
 
   useEffect(() => {
     checkScroll();
@@ -63,7 +63,7 @@ export default function Skills({ skills }) {
       if (el) el.removeEventListener("scroll", checkScroll);
       window.removeEventListener("resize", checkScroll);
     };
-  }, []);
+  }, [checkScroll]);
 
   const handleScroll = (direction) => {
     const el = scrollContainerRef.current;
@@ -74,13 +74,13 @@ export default function Skills({ skills }) {
   };
 
   return (
-    <div className="mt-14 sm:mt-16">
+    <div className="">
       {/* Header with Title and Horizontal Navigation Controls */}
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
-          <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+          {/* <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
             Keahlian Teknis (Hard Skills)
-          </h3>
+          </h3> */}
           <p className="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400">
             Penguasaan bahasa pemrograman, framework modern, basis data, dan alat penunjang pengembangan sistem.
           </p>
@@ -129,11 +129,19 @@ export default function Skills({ skills }) {
         {categories.map((cat, idx) => (
           <div
             key={idx}
-            className="w-[280px] sm:w-[320px] shrink-0 snap-start flex flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 shadow-2xs transition-all duration-300 hover:-translate-y-1 hover:border-zinc-300 hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-700"
+            className="group/skill relative w-[280px] shrink-0 snap-start flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-950/5 sm:w-[320px] sm:p-6 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-blue-900"
           >
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-blue-500 to-emerald-400 transition-transform duration-300 group-hover/skill:scale-x-100"
+            />
             <div>
               <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-100 dark:bg-zinc-800 shadow-2xs">
+                <div
+                  data-parallax="0.05"
+                  data-parallax-max="12"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-100 dark:bg-zinc-800 shadow-2xs"
+                >
                   {cat.icon}
                 </div>
                 <h4 className="text-sm font-bold text-zinc-900 dark:text-zinc-50">
@@ -157,7 +165,7 @@ export default function Skills({ skills }) {
       </div>
 
       {/* Carousel Pagination Dots */}
-      <div className="mt-4 flex items-center justify-center gap-1.5" aria-hidden="true">
+      {/* <div className="mt-4 flex items-center justify-center gap-1.5" aria-hidden="true">
         {categories.map((_, dotIdx) => (
           <span
             key={dotIdx}
@@ -168,12 +176,16 @@ export default function Skills({ skills }) {
             }`}
           />
         ))}
-      </div>
+      </div> */}
 
       {/* Soft Skills Dedicated Block */}
       <div className="mt-8 rounded-2xl border border-zinc-200 bg-white p-6 sm:p-7 shadow-2xs transition-all hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-700">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400">
+          <div
+            data-parallax="0.05"
+            data-parallax-max="12"
+            className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400"
+          >
             <UserCheck className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>

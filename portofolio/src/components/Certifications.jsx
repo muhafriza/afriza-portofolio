@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import SafeImage from "./SafeImage";
 import { Award, Calendar, Building2, X, ZoomIn, ChevronLeft, ChevronRight, CheckCircle2 } from "lucide-react";
 
@@ -19,7 +19,7 @@ export default function Certifications({ certifications }) {
   const [canScrollRight, setCanScrollRight] = useState(true);
   const [activeScrollIndex, setActiveScrollIndex] = useState(0);
 
-  const checkScroll = () => {
+  const checkScroll = useCallback(() => {
     const el = scrollContainerRef.current;
     if (el) {
       const { scrollLeft, scrollWidth, clientWidth } = el;
@@ -30,7 +30,7 @@ export default function Certifications({ certifications }) {
       const index = Math.round(scrollLeft / cardWidth);
       setActiveScrollIndex(Math.min(Math.max(index, 0), certifications.length - 1));
     }
-  };
+  }, [certifications.length]);
 
   useEffect(() => {
     checkScroll();
@@ -43,7 +43,7 @@ export default function Certifications({ certifications }) {
       if (el) el.removeEventListener("scroll", checkScroll);
       window.removeEventListener("resize", checkScroll);
     };
-  }, [certifications]);
+  }, [checkScroll]);
 
   const handleScroll = (direction) => {
     const el = scrollContainerRef.current;
@@ -130,21 +130,24 @@ export default function Certifications({ certifications }) {
           return (
             <article
               key={cert.id}
-              onClick={() => {
-                if (hasImage) setSelectedCert(cert);
-              }}
-              className={`w-[290px] sm:w-[320px] shrink-0 snap-start group flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xs transition-all duration-300 hover:-translate-y-1 hover:border-zinc-300 hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-700 ${
-                hasImage ? "cursor-pointer" : ""
-              }`}
+              className="group relative w-[290px] shrink-0 snap-start flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-950/5 sm:w-[320px] dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-blue-900"
             >
               <div>
                 {/* 16:10 Aspect Ratio Credential Slot */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-center p-3">
+                <button
+                  type="button"
+                  onClick={() => hasImage && setSelectedCert(cert)}
+                  disabled={!hasImage}
+                  aria-label={hasImage ? `Perbesar sertifikat ${cert.title}` : undefined}
+                  className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden border-b border-zinc-200 bg-zinc-900 p-3 text-left focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-blue-400 disabled:cursor-default dark:border-zinc-800"
+                >
                   <div className="w-full h-full rounded-xl border border-dashed border-zinc-700/80 bg-zinc-950/80 p-3 flex flex-col items-center justify-between text-center relative overflow-hidden">
                     <SafeImage
                       src={cert.image}
                       alt={`Sertifikat ${cert.title}`}
                       aspectRatio="aspect-auto"
+                      parallaxSpeed={0.05}
+                      parallaxMax={18}
                       fallbackIcon={
                         <div className="flex h-full w-full flex-col items-center justify-center gap-2">
                           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
@@ -168,7 +171,7 @@ export default function Certifications({ certifications }) {
                       </div>
                     )}
                   </div>
-                </div>
+                </button>
 
                 {/* Card Content */}
                 <div className="p-5">
@@ -194,7 +197,7 @@ export default function Certifications({ certifications }) {
                 </span>
                 {hasImage && (
                   <span className="text-2xs font-semibold text-blue-600 dark:text-blue-400">
-                    Klik untuk zoom
+                  Klik untuk zoom
                   </span>
                 )}
               </div>
@@ -204,7 +207,7 @@ export default function Certifications({ certifications }) {
       </div>
 
       {/* Carousel Pagination Dots */}
-      {certifications.length > 1 && (
+      {/* {certifications.length > 1 && (
         <div className="mt-4 flex items-center justify-center gap-1.5" aria-hidden="true">
           {certifications.map((_, dotIdx) => (
             <span
@@ -217,7 +220,7 @@ export default function Certifications({ certifications }) {
             />
           ))}
         </div>
-      )}
+      )} */}
 
       {/* Lightbox Modal for Certificate Image Zoom */}
       {selectedCert && (

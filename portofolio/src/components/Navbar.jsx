@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { id: "pendidikan", href: "#pendidikan", label: "Pendidikan" },
   { id: "pengalaman", href: "#pengalaman", label: "Pengalaman" },
   { id: "project", href: "#project", label: "Proyek" },
+  { id: "keahlian", href: "#keahlian", label: "Keahlian" },
   { id: "sertifikasi", href: "#sertifikasi", label: "Sertifikasi" },
   { id: "kontak", href: "#kontak", label: "Kontak" },
 ];
@@ -16,22 +17,26 @@ const NAV_ITEMS = [
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + 120;
+      const scrollableHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(
+        scrollableHeight > 0
+          ? Math.min((window.scrollY / scrollableHeight) * 100, 100)
+          : 0
+      );
 
+      let currentSection = NAV_ITEMS[0].id;
       for (const item of NAV_ITEMS) {
-        const el = document.getElementById(item.id);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(item.id);
-            break;
-          }
+        const section = document.getElementById(item.id);
+        if (section && section.getBoundingClientRect().top <= 140) {
+          currentSection = item.id;
         }
       }
+      setActiveSection(currentSection);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -51,10 +56,24 @@ export default function Navbar() {
   }, [isMenuOpen]);
 
   return (
-    <nav
-      className="sticky top-2 z-50 mx-auto flex w-full max-w-6xl items-center justify-center gap-2 px-3 sm:top-3 sm:px-6 lg:px-8"
-      aria-label="Menu Utama"
-    >
+    <>
+      <div
+        className="fixed inset-x-0 top-0 z-[60] h-1 bg-zinc-200/70 dark:bg-zinc-800/70"
+        role="progressbar"
+        aria-label="Progres membaca halaman"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(scrollProgress)}
+      >
+        <div
+          className="h-full bg-blue-600 transition-[width] duration-150 dark:bg-blue-300"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
+      <nav
+        className="sticky top-2 z-50 mx-auto flex w-full max-w-6xl items-center justify-center gap-2 px-3 sm:top-3 sm:px-6 lg:px-8"
+        aria-label="Menu Utama"
+      >
       <div className="hidden max-w-full items-center justify-center gap-0.5 rounded-xl border border-zinc-200 bg-white p-1 shadow-sm sm:flex dark:border-zinc-800 dark:bg-zinc-900">
         {NAV_ITEMS.map((item) => {
           const isActive = activeSection === item.id;
@@ -118,6 +137,7 @@ export default function Navbar() {
       </div>
 
       <ThemeToggle />
-    </nav>
+      </nav>
+    </>
   );
 }
